@@ -1,27 +1,23 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:news_app/core/routing/app_routes.dart';
 import 'package:news_app/core/style/app_text_style.dart';
+import 'package:news_app/features/models/article_model.dart';
 
 class ArticleCardWidget extends StatelessWidget {
-  const ArticleCardWidget({
-    super.key,
-    this.url,
-    required this.title,
-    required this.autherName,
-    required this.date,
-    this.onTap,
-  });
-  final String? url;
-  final String title;
-  final String autherName;
-  final String date;
-  final void Function()? onTap;
+  const ArticleCardWidget({super.key, required this.article});
+  final Article article;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        GoRouter.of(
+          context,
+        ).pushNamed(AppRoutes.articleDetailsScreen, extra: article);
+      },
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -31,13 +27,16 @@ class ArticleCardWidget extends StatelessWidget {
               SizedBox(
                 width: 238.w,
                 height: 48.h,
-                child: Text(title, style: AppTextStyle.primaryText),
+                child: Text(
+                  article.title ?? "",
+                  style: AppTextStyle.primaryText,
+                ),
               ),
               SizedBox(height: 10.h),
               SizedBox(
                 width: 238.w,
                 child: Text(
-                  "${autherName} . ${date}",
+                  "${article.author} . ${article.publishedAt}",
                   style: AppTextStyle.secondText,
                 ),
               ),
@@ -47,7 +46,7 @@ class ArticleCardWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.r),
             child: CachedNetworkImage(
               imageUrl:
-                  url ??
+                  article.urlToImage ??
                   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZNjvNqJX1YXbFSpZfQe76Eqc-NOWnHT0wXg&s",
               height: 80.h,
               width: 112.w,

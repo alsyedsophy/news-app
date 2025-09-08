@@ -11,4 +11,5 @@ abstract class LocaleKeys {
   static const cancel = "cancel";
   static const search_result = "search_result";
   static const no_result = "no_result";
+  static const search = "search";
 }

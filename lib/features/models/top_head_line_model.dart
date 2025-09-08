@@ -1,4 +1,4 @@
-import 'package:news_app/features/home/models/article_model.dart';
+import 'package:news_app/features/models/article_model.dart';
 
 class TopHeadLineModel {
   final String status;

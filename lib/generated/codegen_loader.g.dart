@@ -23,6 +23,7 @@ class CodegenLoader extends AssetLoader {
     "cancel": "الغاء",
     "search_result": "نتيجة البحث",
     "no_result": "لا يوجد نتائج",
+    "search": "بحث",
   };
   static const Map<String, dynamic> _en = {
     "explorer": "Explorer",
@@ -33,6 +34,7 @@ class CodegenLoader extends AssetLoader {
     "cancel": "Cancel",
     "search_result": "Search Result",
     "no_result": "No Result",
+    "search": "Search",
   };
   static const Map<String, Map<String, dynamic>> mapLocales = {
     "ar": _ar,

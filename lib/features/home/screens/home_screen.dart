@@ -1,11 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:news_app/core/routing/app_routes.dart';
 
 import 'package:news_app/core/style/app_colors.dart';
 import 'package:news_app/features/home/servises/home_screen_services.dart';
 import 'package:news_app/features/home/widgets/article_card_widget.dart';
 import 'package:news_app/features/home/widgets/custom_category_item.dart';
+import 'package:news_app/features/home/widgets/search_text_field_widget.dart';
 import 'package:news_app/features/home/widgets/top_head_item_widget.dart';
 import 'package:news_app/generated/locale_keys.g.dart';
 
@@ -34,8 +37,8 @@ class _HomeScreenState extends State<HomeScreen> {
           style: TextStyle(fontSize: 32, fontWeight: FontWeight.w600),
         ),
         actions: [
-          IconButton(onPressed: () {}, icon: Icon(Icons.search, size: 40)),
-          SizedBox(width: 10.w),
+          SearchTextFieldWidget(),
+          // IconButton(onPressed: () {}, icon: Icon(Icons.language, size: 35)),
         ],
       ),
       body: FutureBuilder(
@@ -65,12 +68,39 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         CustomCategoryItem(
                           title: LocaleKeys.travel.tr(),
-                          onTap: () {},
+                          onTap: () {
+                            GoRouter.of(context).pushNamed(
+                              AppRoutes.searchResultScreen,
+                              extra: LocaleKeys.travel.tr(),
+                            );
+                          },
                         ),
-                        CustomCategoryItem(title: LocaleKeys.technology.tr()),
-                        CustomCategoryItem(title: LocaleKeys.business.tr()),
+                        CustomCategoryItem(
+                          title: LocaleKeys.technology.tr(),
+                          onTap: () {
+                            GoRouter.of(context).pushNamed(
+                              AppRoutes.searchResultScreen,
+                              extra: LocaleKeys.technology.tr(),
+                            );
+                          },
+                        ),
+                        CustomCategoryItem(
+                          title: LocaleKeys.business.tr(),
+                          onTap: () {
+                            GoRouter.of(context).pushNamed(
+                              AppRoutes.searchResultScreen,
+                              extra: LocaleKeys.business.tr(),
+                            );
+                          },
+                        ),
                         CustomCategoryItem(
                           title: LocaleKeys.entertailment.tr(),
+                          onTap: () {
+                            GoRouter.of(context).pushNamed(
+                              AppRoutes.searchResultScreen,
+                              extra: LocaleKeys.entertailment.tr(),
+                            );
+                          },
                         ),
                       ],
                     ),
@@ -98,13 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             itemCount: snapshot.data!.articles!.length,
                             itemBuilder: (context, index) {
                               var model = snapshot.data!.articles![index];
-                              return ArticleCardWidget(
-                                url: model.urlToImage,
-                                title: model.title ?? "",
-                                autherName: model.author ?? "",
-                                date: model!.publishedAt ?? "",
-                                onTap: () {},
-                              );
+                              return ArticleCardWidget(article: model);
                             },
                           ),
                         ),

@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:news_app/core/networking/api_endpoints.dart';
 import 'package:news_app/core/networking/dio_healper.dart';
-import 'package:news_app/features/home/models/top_head_line_model.dart';
+import 'package:news_app/features/models/top_head_line_model.dart';
 
 class HomeScreenServices {
   Future<TopHeadLineModel?> getTopHeadLineArticle() async {
